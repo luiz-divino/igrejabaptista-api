@@ -23,8 +23,7 @@ test("Should to return a throw if user already exists", async () => {
     "31013873-05eb-46a1-b95f-bee8227c14d0",
   );
 
-  const userReturnMocked =
-    userMockServiceRepository.findByEmail.mockResolvedValue(userRestored);
+  userMockServiceRepository.findByEmail.mockResolvedValue(userRestored);
   await expect(
     userService.execute({
       name: "luiz fernando",
@@ -35,4 +34,8 @@ test("Should to return a throw if user already exists", async () => {
       managedById: null,
     }),
   ).rejects.toThrow();
+  expect(userMockServiceRepository.findByEmail).toHaveBeenCalledWith(
+    "nando@gmail.com",
+  );
+  expect(userMockServiceRepository.save).not.toHaveBeenCalled();
 });
