@@ -3,13 +3,21 @@ import { IUserRepository } from "@/data/contracts/user-repository";
 import { User } from "@/domain/entities/user-entity/User";
 import { Role } from "@/domain/enums/Role";
 import { CreateUserService } from "./create-user";
+import { IHashPassword } from "@/data/contracts/IHash-password";
 
 test("Should to return a throw if user already exists", async () => {
   const userMockServiceRepository: Mocked<IUserRepository> = {
     save: vi.fn(),
     findByEmail: vi.fn(),
   };
-  const userService = new CreateUserService(userMockServiceRepository);
+  const hashCryptography: Mocked<IHashPassword> = {
+    hashpassword: vi.fn(),
+    comparepassword: vi.fn(),
+  };
+  const userService = new CreateUserService(
+    userMockServiceRepository,
+    hashCryptography,
+  );
 
   const userRestored = User.restore(
     {
@@ -45,13 +53,21 @@ test("Should create and return a new user", async () => {
     save: vi.fn(),
     findByEmail: vi.fn(),
   };
+  const hashCryptography: Mocked<IHashPassword> = {
+    hashpassword: vi.fn(),
+    comparepassword: vi.fn(),
+  };
 
-  const userService = new CreateUserService(userMockServiceRepository);
+  const userService = new CreateUserService(
+    userMockServiceRepository,
+    hashCryptography,
+  );
   userMockServiceRepository.findByEmail.mockResolvedValue(null);
+  const passwordHashed = await hashCryptography.hashpassword("123456");
   const newUser = await userService.execute({
     name: "luiz fernando",
     email: "nando@gmail.com",
-    password: "123456",
+    password: passwordHashed,
     phone: null,
     role: Role.ADMIN,
     managedById: null,
