@@ -3,7 +3,7 @@ import { test, expect, vi, type Mocked } from "vitest";
 import { HttpRequest } from "../contracts/http";
 import { Role } from "@/domain/enums/Role";
 import { CreateUserController } from "./create-user-controller";
-import { User } from "@/domain/entities/user-entity/User";
+import { User } from "@/domain/entities/user/User";
 
 describe("CreateUserController", () => {
   let createServiceMock: Mocked<IUseCaseService>;

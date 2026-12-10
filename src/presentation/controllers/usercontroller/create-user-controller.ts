@@ -2,7 +2,7 @@ import { IController } from "../contracts/createcontroller";
 import { HttpRequest, HttpResponse } from "../contracts/http";
 import { IUseCaseService } from "@/domain/usecases";
 import { UserMapper } from "@/infra/mappers/user-mapper";
-import { User } from "@/domain/entities/user-entity/User";
+import { User } from "@/domain/entities/user/User";
 
 export class CreateUserController implements IController {
   constructor(private readonly createuserservice: IUseCaseService) {}
