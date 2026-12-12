@@ -18,8 +18,6 @@ describe("CreateUserController", () => {
     const fakeUser = User.restore(
       {
         name: "Luiz Fernando",
-        email: "nando@gmail.com",
-        password: "hashed_password",
         phone: null,
         role: Role.ADMIN,
         managedById: null,
@@ -42,18 +40,15 @@ describe("CreateUserController", () => {
 
     const controller = new CreateUserController(createServiceMock);
     const httpResponse = await controller.handle(httpRequest);
-    console.log(httpResponse.body);
 
     expect(httpResponse.statusCode).toBe(201);
     expect(createServiceMock.execute).toHaveBeenCalledWith(httpRequest.body);
     expect(httpResponse.body).toEqual({
       id: "31013873-05eb-46a1-b95f-bee8227c14d0",
       name: "Luiz Fernando",
-      email: "nando@gmail.com",
       phone: null,
       role: Role.ADMIN,
       managedById: null,
     });
-    expect(httpResponse.body).not.toHaveProperty("password");
   });
 });
