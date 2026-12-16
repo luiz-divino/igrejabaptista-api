@@ -9,5 +9,6 @@ describe("Account Email Validate", () => {
     const email = new AccoutEmail("nando@gmail.com");
     expect(email.getValue()).toBe("nando@gmail.com");
     expect(email).toBeTruthy();
+    expect(email).toBeDefined();
   });
 });
