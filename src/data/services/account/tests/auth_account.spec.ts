@@ -74,5 +74,6 @@ describe("AuthAccount", () => {
     await expect(
       sut.execute("nando@gmail.com", "hashed_password_122"),
     ).rejects.toThrow(UserVerificationError);
+    expect(jwtGenerator.generate).not.toHaveBeenCalled();
   });
 });
