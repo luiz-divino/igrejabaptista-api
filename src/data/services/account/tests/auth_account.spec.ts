@@ -62,4 +62,17 @@ describe("AuthAccount", () => {
     ).rejects.toThrow(UserVerificationError);
     expect(hash.comparepassword).not.toHaveBeenCalled();
   });
+  test("Should throw UserVerificationError if password does not match", async () => {
+    const fakeAccount = Account.create({
+      name: "Luiz Fernando",
+      email: "nando@gmail.com",
+      password: "hashed_password_123",
+      phone: "99999999999",
+    });
+    authAccountMockRepository.findByEmail.mockResolvedValue(fakeAccount);
+    hash.comparepassword.mockResolvedValue(false);
+    await expect(
+      sut.execute("nando@gmail.com", "hashed_password_122"),
+    ).rejects.toThrow(UserVerificationError);
+  });
 });
