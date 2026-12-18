@@ -4,6 +4,7 @@ import { ITokenGenerator } from "@/data/contracts/cryptography/generate_token";
 import { IHashPassword } from "@/data/contracts/hash_password";
 import { Account } from "@/domain/entities/account";
 import { AuthUserService } from "../auth-account";
+import { UserVerificationError } from "@/domain/errors/verification";
 
 describe("AuthAccount", () => {
   const authAccountMockRepository: Mocked<IAccountRepository> = {
@@ -46,5 +47,19 @@ describe("AuthAccount", () => {
     );
     expect(hash.comparepassword).toHaveBeenCalledTimes(1);
     expect(authAccountMockRepository.findByEmail).toHaveBeenCalledTimes(1);
+  });
+
+  test("Should throw UserVerificationError if account is not found", async () => {
+    const fakeAccount = Account.create({
+      name: "Luiz Fernando",
+      email: "nando@gmail.com",
+      password: "hashed_password_123",
+      phone: "99999999999",
+    });
+    authAccountMockRepository.findByEmail.mockResolvedValue(null);
+    await expect(
+      sut.execute(fakeAccount.getEmail().getValue(), "hashed_password_123"),
+    ).rejects.toThrow(UserVerificationError);
+    expect(hash.comparepassword).not.toHaveBeenCalled();
   });
 });
